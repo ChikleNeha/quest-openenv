@@ -7,10 +7,12 @@ from __future__ import annotations
 import sqlite3
 import json
 import threading
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-DB_PATH = Path("/tmp/quest_openenv.db")
+import tempfile
+DB_PATH = Path(tempfile.gettempdir()) / "quest_openenv.db"
 
 _local = threading.local()
 
