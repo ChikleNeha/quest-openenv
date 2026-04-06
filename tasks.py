@@ -410,14 +410,16 @@ def handle_action_task1(action: str) -> Tuple[float, bool, str]:
     elif final_gpu < 70.0 and final_kernel == KernelStatus.ACTIVE.value:
         reward = 1.0
         db.set_state("done", True)
-    elif final_gpu < 75.0:
-        reward = 0.7
-    elif final_gpu < 80.0:
+    elif final_gpu < 73.0:
+        reward = 0.85
+    elif final_gpu < 77.0:
+        reward = 0.65
+    elif final_gpu < 81.0:
         reward = 0.45
     elif final_gpu < 85.0:
-        reward = 0.2
+        reward = 0.3
     else:
-        reward = 0.05
+        reward = 0.1
 
     return reward, success, message
 
@@ -540,15 +542,15 @@ def handle_action_task2(action: str) -> Tuple[float, bool, str]:
         reward = 1.0
         db.set_state("done", True)
     elif final_stability > 0.75:
-        reward = 0.7
+        reward = 0.8
     elif final_stability > 0.6:
-        reward = 0.5
+        reward = 0.65
     elif final_stability > 0.45:
-        reward = 0.3
+        reward = 0.5
     elif final_stability > 0.3:
-        reward = 0.1
+        reward = 0.35
     else:
-        reward = 0.0
+        reward = 0.15
 
     return reward, success, message
 
@@ -707,8 +709,8 @@ def handle_action_task3(action: str) -> Tuple[float, bool, str]:
     elif final_kernel == KernelStatus.RECOVERING.value:
         reward = 0.5
     elif final_kernel == KernelStatus.SAFE_MODE.value:
-        # Partial credit for stage progression
-        reward = 0.1 + (final_stage * 0.1) + (0.1 if final_mem else 0)
+        # Partial credit for stage progression — higher floor
+        reward = 0.3 + (final_stage * 0.1) + (0.1 if final_mem else 0)
     else:
         reward = 0.0
 
